@@ -205,6 +205,18 @@
             android:title="@string/title_setting_browser_nav_buttons"
             android:summary="@string/summary_setting_browser_nav_buttons"/>
 
+        <SwitchPreference
+            android:defaultValue="@string/default_setting_browser_nav_back_button"
+            android:key="@string/key_setting_browser_nav_back_button"
+            android:title="@string/title_setting_browser_nav_back_button"
+            android:summary="@string/summary_setting_browser_nav_back_button"/>
+
+        <xyz.wallpanel.pro.ui.views.StringSeekBarPreference
+            android:defaultValue="@string/default_setting_browser_nav_button_size"
+            android:key="@string/key_setting_browser_nav_button_size"
+            android:title="@string/title_setting_browser_nav_button_size"
+            android:summary="@string/summary_setting_browser_nav_button_size"/>
+
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_lockdown_category">

@@ -432,6 +432,19 @@ constructor(private val context: Context, private val sharedPreferences: SharedP
     val browserNavButtons: Boolean
         get() = getBoolPref(R.string.key_setting_browser_nav_buttons, R.string.default_setting_browser_nav_buttons)
 
+    /** The back button half of the navigation buttons; the home half is always shown when they are. */
+    val browserNavBackButton: Boolean
+        get() = getBoolPref(R.string.key_setting_browser_nav_back_button, R.string.default_setting_browser_nav_back_button)
+
+    /**
+     * Diameter of the navigation buttons in dp, picked on a seek bar. Stored as
+     * text; anything that is not a number in range falls back to the default,
+     * the Material mini size.
+     */
+    val browserNavButtonSizeDp: Int
+        get() = getIntPref(R.string.key_setting_browser_nav_button_size, R.string.default_setting_browser_nav_button_size)
+            .coerceIn(NAV_BUTTON_SIZE_MIN_DP, NAV_BUTTON_SIZE_MAX_DP)
+
     /** Pages embedded in the dashboard, such as an iframe card, may keep cookies. */
     val browserThirdPartyCookies: Boolean
         get() = getBoolPref(R.string.key_setting_browser_third_party_cookies, R.string.default_setting_browser_third_party_cookies)
@@ -791,7 +804,8 @@ constructor(private val context: Context, private val sharedPreferences: SharedP
             key(R.string.key_setting_sensors_enabled), key(R.string.key_setting_sensors_proximity_wake),
             key(R.string.key_setting_speech_ha_enabled), key(R.string.key_setting_voice_enabled),
             key(R.string.key_setting_browser_swipe_navigation), key(R.string.key_setting_app_lockdown),
-            key(R.string.key_setting_browser_nav_buttons), key(R.string.key_setting_browser_third_party_cookies),
+            key(R.string.key_setting_browser_nav_buttons), key(R.string.key_setting_browser_nav_back_button),
+            key(R.string.key_setting_browser_third_party_cookies),
             key(R.string.key_setting_browser_remote_debugging), key(R.string.key_hadware_accelerated_enabled),
             key(R.string.key_pref_browser_refresh), key(R.string.key_setting_browser_reload_on_wake),
             key(R.string.key_use_geckoview), key(R.string.key_setting_camera_only_screensaver),
@@ -816,6 +830,7 @@ constructor(private val context: Context, private val sharedPreferences: SharedP
             key(R.string.key_setting_speech_ha_engine), key(R.string.key_setting_speech_ha_language),
             key(R.string.key_setting_voice_pipeline), key(R.string.key_setting_app_lockdown_apps),
             key(R.string.key_setting_browser_login_username), key(R.string.key_setting_browser_login_password),
+            key(R.string.key_setting_browser_nav_button_size),
             key(R.string.key_setting_browser_user_agent), key(R.string.key_setting_browser_idle_return),
             key(R.string.key_setting_browser_reload_interval), key(R.string.key_use_geckoview_suspend_seconds),
             key(R.string.key_setting_camera_fps), key(R.string.key_setting_camera_motionframeskip),
@@ -925,6 +940,9 @@ constructor(private val context: Context, private val sharedPreferences: SharedP
         const val PREF_SETTINGS_CODE_STRING = "pref_settings_code_string"
         private const val PREF_SETTINGS_TRANSPARENT = "pref_settings_transparent"
         private const val PREF_SETTINGS_DISABLE = "pref_settings_disable"
+        const val NAV_BUTTON_SIZE_MIN_DP = 24
+        const val NAV_BUTTON_SIZE_MAX_DP = 96
+        private const val NAV_BUTTON_SIZE_DEFAULT_DP = 40
         private const val PREF_SETTINGS_LOCATION = "pref_settings_location"
         private const val PREF_DEVICE_BRIGHTNESS_WAS_AUTOMATIC = "pref_device_brightness_was_automatic"
         const val PREF_FIRST_TIME = "pref_first_time"

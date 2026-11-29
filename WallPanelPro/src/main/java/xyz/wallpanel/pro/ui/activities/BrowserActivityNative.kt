@@ -1517,6 +1517,29 @@ class BrowserActivityNative : BaseBrowserActivity(), LifecycleObserver, WebClien
         val settingsBottomStart = !configuration.settingsDisabled && configuration.settingsLocation == 1
         params.gravity = Gravity.BOTTOM or if (settingsBottomStart) Gravity.END else Gravity.START
         buttons.layoutParams = params
+        binding.navBackFab.visibility = if (configuration.browserNavBackButton) View.VISIBLE else View.GONE
+        val buttonSize = (configuration.browserNavButtonSizeDp * density).toInt()
+        binding.navBackFab.customSize = buttonSize
+        binding.navHomeFab.customSize = buttonSize
+        binding.launchSettingsFab.customSize = buttonSize
+        // The icon window has no runtime setter (24dp for a mini FAB), so the
+        // icon is scaled to 60% of the button by insetting the drawable, and
+        // left alone once the window is the smaller of the two.
+        val iconWindow = (24 * density).toInt()
+        val iconDisplay = (buttonSize * 6 / 10).coerceAtMost(iconWindow)
+        val inset = (iconWindow - iconDisplay) / 2
+        if (inset > 0) {
+            binding.navBackFab.setImageDrawable(android.graphics.drawable.InsetDrawable(
+                androidx.appcompat.content.res.AppCompatResources.getDrawable(this, R.drawable.ic_arrow_back_white), inset, inset, inset, inset))
+            binding.navHomeFab.setImageDrawable(android.graphics.drawable.InsetDrawable(
+                androidx.appcompat.content.res.AppCompatResources.getDrawable(this, R.drawable.ic_home_white), inset, inset, inset, inset))
+            binding.launchSettingsFab.setImageDrawable(android.graphics.drawable.InsetDrawable(
+                androidx.appcompat.content.res.AppCompatResources.getDrawable(this, R.drawable.ic_dashboard_white), inset, inset, inset, inset))
+        } else {
+            binding.navBackFab.setImageResource(R.drawable.ic_arrow_back_white)
+            binding.navHomeFab.setImageResource(R.drawable.ic_home_white)
+            binding.launchSettingsFab.setImageResource(R.drawable.ic_dashboard_white)
+        }
         if (configuration.voiceEnabled) {
             binding.voiceFab.visibility = View.VISIBLE
         } else {
