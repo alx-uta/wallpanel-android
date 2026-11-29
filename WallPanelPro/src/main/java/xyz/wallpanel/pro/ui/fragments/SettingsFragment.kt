@@ -57,11 +57,13 @@ import xyz.wallpanel.pro.BuildConfig
 import xyz.wallpanel.pro.R
 import xyz.wallpanel.pro.network.HomeAssistantSpeech
 import xyz.wallpanel.pro.persistence.SettingsBackup
+import xyz.wallpanel.pro.persistence.Configuration
 import xyz.wallpanel.pro.persistence.Configuration.Companion.PREF_SCREENSAVER_DIM_VALUE
 import xyz.wallpanel.pro.persistence.Configuration.Companion.PREF_SCREEN_BRIGHTNESS
 import xyz.wallpanel.pro.ui.activities.SettingsActivity.Companion.PERMISSIONS_REQUEST_WRITE_SETTINGS
 import xyz.wallpanel.pro.ui.views.GeckoViewWrapper
 import xyz.wallpanel.pro.ui.views.SettingsCodeView
+import xyz.wallpanel.pro.ui.views.StringSeekBarPreference
 import xyz.wallpanel.pro.utils.AppExit
 import xyz.wallpanel.pro.utils.Lockdown
 import xyz.wallpanel.pro.utils.AppRestartHelper
@@ -112,6 +114,7 @@ class SettingsFragment : BaseSettingsFragment() {
     private var rotationPreference: EditTextPreference? = null
     private var geckoSuspendPreference: EditTextPreference? = null
     private var idleReturnPreference: EditTextPreference? = null
+    private var navButtonSizePreference: StringSeekBarPreference? = null
     private var reloadIntervalPreference: EditTextPreference? = null
     private var returnMinutesPreference: EditTextPreference? = null
 
@@ -333,6 +336,17 @@ class SettingsFragment : BaseSettingsFragment() {
         idleReturnPreference = findPreference(getString(R.string.key_setting_browser_idle_return))
         idleReturnPreference?.text = configuration.browserIdleReturnMinutes.toString()
         idleReturnPreference?.summary = getString(R.string.summary_setting_browser_idle_return, configuration.browserIdleReturnMinutes.toString())
+        navButtonSizePreference = findPreference(getString(R.string.key_setting_browser_nav_button_size))
+        navButtonSizePreference?.value = configuration.browserNavButtonSizeDp
+        navButtonSizePreference?.min = Configuration.NAV_BUTTON_SIZE_MIN_DP
+        navButtonSizePreference?.max = Configuration.NAV_BUTTON_SIZE_MAX_DP
+        navButtonSizePreference?.showSeekBarValue = true
+        navButtonSizePreference?.updatesContinuously = true
+        navButtonSizePreference?.summary = getString(R.string.summary_setting_browser_nav_button_size, configuration.browserNavButtonSizeDp.toString())
+        navButtonSizePreference?.setOnPreferenceChangeListener { preference, newValue ->
+            preference.summary = getString(R.string.summary_setting_browser_nav_button_size, newValue.toString())
+            true
+        }
         reloadIntervalPreference = findPreference(getString(R.string.key_setting_browser_reload_interval))
         reloadIntervalPreference?.text = configuration.browserReloadIntervalMinutes.toString()
         reloadIntervalPreference?.summary = getString(R.string.summary_setting_browser_reload_interval, configuration.browserReloadIntervalMinutes.toString())

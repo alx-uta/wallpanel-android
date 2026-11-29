@@ -199,6 +199,10 @@
     <string name="default_setting_browser_swipe_navigation">false</string>
     <string name="key_setting_browser_nav_buttons">setting_browser_nav_buttons</string>
     <string name="default_setting_browser_nav_buttons">false</string>
+    <string name="key_setting_browser_nav_back_button">setting_browser_nav_back_button</string>
+    <string name="default_setting_browser_nav_back_button">true</string>
+    <string name="key_setting_browser_nav_button_size">setting_browser_nav_button_size</string>
+    <string name="default_setting_browser_nav_button_size">40</string>
     <string name="key_setting_browser_third_party_cookies">setting_browser_third_party_cookies</string>
     <string name="default_setting_browser_third_party_cookies">true</string>
     <string name="key_setting_browser_remote_debugging">setting_browser_remote_debugging</string>

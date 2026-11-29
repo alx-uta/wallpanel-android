@@ -603,6 +603,10 @@
     <string name="summary_setting_browser_swipe_navigation">Swipe in from the left edge to go back a page, from the right edge to go forward. Leave this off with a dashboard that uses swipes of its own near the edges.</string>
     <string name="title_setting_browser_nav_buttons">Back and Home Buttons</string>
     <string name="summary_setting_browser_nav_buttons">Shows a back button and a button that goes back to the dashboard.</string>
+    <string name="title_setting_browser_nav_back_button">Show Back Button</string>
+    <string name="summary_setting_browser_nav_back_button">Show the back button next to the home button. Turn this off to show only the button that returns to the dashboard.</string>
+    <string name="title_setting_browser_nav_button_size">Nav Button Size</string>
+    <string name="summary_setting_browser_nav_button_size">Diameter of the on-screen buttons (navigation pair and settings button) in dp, 24 to 96. For reference, the named Material FAB sizes are mini 40 and normal 56. Currently: %1$s dp.</string>
     <string name="title_setting_browser_third_party_cookies">Third-Party Cookies</string>
     <string name="summary_setting_browser_third_party_cookies">Lets pages embedded in the dashboard, such as an iframe card, keep cookies. Some, like a Squeezebox or Grafana panel, say cookies are not allowed without it.</string>
     <string name="title_setting_browser_remote_debugging">Remote Debugging</string>
